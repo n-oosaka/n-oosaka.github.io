@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>n-oosaka Apps | アプリ一覧</title>
-<meta name="description" content="スマホやPCのブラウザでそのまま遊べるゲームと、毎日のくらしに役立つアプリを集めました。">
+<title>n-oosaka Games | ゲーム一覧</title>
+<meta name="description" content="スマホやPCのブラウザで遊べるゲームを、実際のプレイ画面と一緒に紹介しています。">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script defer src="apps.js"></script>
-<script defer src="gallery.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="apps.js?v=2"></script>
+<script defer src="gallery.js?v=2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
@@ -18,7 +18,7 @@
 </svg>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="./index.html" aria-label="n-oosaka Apps ホーム"><img src="assets/mark.svg" alt="" width="37" height="37"><span>n-oosaka <b>Apps</b></span></a>
+    <a class="brand" href="./index.html" aria-label="n-oosaka Games ホーム"><img src="assets/mark.svg" alt="" width="37" height="37"><span>n-oosaka <b>Games</b></span></a>
     <button id="share" type="button" aria-label="このページのリンクをコピー">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 13a4.5 4.5 0 0 0 6.5.5l3.4-3.4a4.5 4.5 0 0 0-6.4-6.4l-2 2M14 11a4.5 4.5 0 0 0-6.5-.5l-3.4 3.4a4.5 4.5 0 0 0 6.4 6.4l2-2"/></svg>
       リンクをコピー
@@ -27,29 +27,27 @@
 </header>
 <main class="wrap">
   <div class="intro">
-    <h1>アプリ一覧<svg viewBox="0 0 38 36" aria-hidden="true"><path d="m5 15 4-11m8 16 12-9m-7 20 12-1"/></svg></h1>
+    <h1>ゲーム一覧<svg viewBox="0 0 38 36" aria-hidden="true"><path d="m5 15 4-11m8 16 12-9m-7 20 12-1"/></svg></h1>
     <label class="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.1"/><path d="m16 16 5 5"/></svg>
-      <input id="search" placeholder="アプリを検索" aria-label="アプリを検索" type="search" autocomplete="off">
+      <input id="search" placeholder="ゲームを検索" aria-label="ゲームを検索" type="search" autocomplete="off">
     </label>
   </div>
   <div class="toolbar">
-    <div class="tabs" role="group" aria-label="アプリの絞り込み">
+    <div class="tabs" role="group" aria-label="ゲームの絞り込み">
       <button aria-pressed="true" data-type="すべて"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>すべて</button>
-      <button aria-pressed="false" data-type="ゲーム"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 6h9c3 0 4.2 2.8 5.4 10.1.6 3.4-2 4.6-4 2.6L15 16H9l-2.9 2.7c-2 2-4.6.8-4-2.6C3.3 8.8 4.5 6 7.5 6Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2.3-2h.1"/></svg>ゲーム</button>
-      <button aria-pressed="false" data-type="くらし"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-8 9 8v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/></svg>くらし</button>
       <button aria-pressed="false" data-type="お気に入り"><svg aria-hidden="true"><use href="#heart"/></svg>お気に入り</button>
     </div>
     <output id="count" aria-live="polite"></output>
   </div>
-  <section id="grid" aria-label="アプリ"></section>
+  <section id="grid" aria-label="ゲーム"></section>
   <div id="empty" hidden>
-    <div class="art" data-tile="8" hidden></div>
+    <div class="empty-heart" hidden><svg aria-hidden="true"><use href="#heart"/></svg></div>
     <h2></h2>
     <p></p>
-    <button id="reset">すべてのアプリを見る</button>
+    <button id="reset">すべてのゲームを見る</button>
   </div>
-  <noscript>アプリ一覧を表示するには、JavaScriptを有効にしてください。</noscript>
+  <noscript>ゲーム一覧を表示するには、JavaScriptを有効にしてください。</noscript>
 </main>
 <footer class="wrap"><span>© n-oosaka</span><a href="https://github.com/n-oosaka" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#arrow"/></svg></a></footer>
 <div id="notice" role="status" aria-live="polite"></div>

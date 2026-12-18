@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s);
 const grid=$('#grid'), search=$('#search'), empty=$('#empty');
 const buttons=[...document.querySelectorAll('.tabs button')];
 const storageKey='n-oosaka-apps:favorites';
-let category='すべて', favorites=new Set(), timer;
+let view='すべて', favorites=new Set(), timer;
 try { favorites=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]')); } catch {}
 
 function notice(message){
@@ -30,8 +30,7 @@ const cards=apps.map(app=>{
     const img=new Image();
     img.alt='';img.onerror=initial;
     art.append(img);img.src=app.image;
-  } else if(app.tile) art.dataset.tile=app.tile;
-  else initial();
+  } else initial();
 
   fav.setAttribute('aria-label',app.name+'のお気に入り');
   fav.onclick=()=>{
@@ -55,23 +54,23 @@ function filter(){
   for(const {card,app,fav,text} of cards){
     const saved=favorites.has(app.url);
     fav.setAttribute('aria-pressed',String(saved));
-    const match=category==='すべて'||(category==='お気に入り'?saved:app.category===category);
+    const match=view==='すべて'||saved;
     card.hidden=!match||!terms.every(word=>text.includes(word));
     if(!card.hidden)n++;
   }
-  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===category)));
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===view)));
   $('#count').textContent=n+'件';
   empty.hidden=n!==0;
   if(!n){
-    const first=category==='お気に入り'&&!search.value.trim();
-    empty.querySelector('.art').hidden=!first;
-    empty.querySelector('h2').textContent=first?'お気に入りはまだありません':'アプリが見つかりません';
-    empty.querySelector('p').textContent=first?'ハートを押すと、よく使うアプリをここにまとめられます。':'キーワードや種類を変えてみてください。';
+    const first=view==='お気に入り'&&!search.value.trim();
+    empty.querySelector('.empty-heart').hidden=!first;
+    empty.querySelector('h2').textContent=first?'お気に入りはまだありません':'ゲームが見つかりません';
+    empty.querySelector('p').textContent=first?'ハートを押すと、好きなゲームをここにまとめられます。':'別のキーワードで検索してみてください。';
   }
 }
-buttons.forEach(button=>button.onclick=()=>{category=button.dataset.type;filter()});
+buttons.forEach(button=>button.onclick=()=>{view=button.dataset.type;filter()});
 search.oninput=filter;
-$('#reset').onclick=()=>{search.value='';category='すべて';filter()};
+$('#reset').onclick=()=>{search.value='';view='すべて';filter()};
 $('#share').onclick=async()=>{
   const url='https://n-oosaka.github.io/';
   try { await navigator.clipboard.writeText(url);notice('リンクをコピーしました'); }
