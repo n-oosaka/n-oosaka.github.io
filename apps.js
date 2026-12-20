@@ -1,6 +1,13 @@
 // ゲームは上から順に表示します。image にはプレイ画面のスクリーンショットを指定します。
 const apps = [
   {
+    name: 'DRAGOON',
+    url: 'https://n-oosaka.github.io/robo-battle-3d/',
+    image: 'assets/robo-battle-3d.jpg',
+    description: 'ビームとソードで、荒野の敵機5体を撃破しよう。',
+    keywords: 'ドラグーン 荒野の決戦 ロボット バトル ブースト アクション 3D'
+  },
+  {
     name: 'Christmas Studio',
     url: 'https://n-oosaka.github.io/ChristmasStudio/',
     image: 'assets/christmas-studio.jpg',
