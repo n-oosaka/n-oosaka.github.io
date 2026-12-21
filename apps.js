@@ -4,8 +4,8 @@ const apps = [
     name: 'DRAGOON',
     url: 'https://n-oosaka.github.io/robo-battle-3d/',
     image: 'assets/robo-battle-3d.jpg?v=2',
-    description: 'ビームとソードで、荒野の敵機5体を撃破しよう。',
-    keywords: 'ドラグーン 荒野の決戦 ロボット バトル ブースト アクション 3D'
+    description: 'ビームとソードで敵機5体を撃破し、最後に待つボスとの決戦に挑もう。',
+    keywords: 'ドラグーン 荒野の決戦 ロボット バトル ボス ブースト アクション 3D'
   },
   {
     name: 'Christmas Studio',
