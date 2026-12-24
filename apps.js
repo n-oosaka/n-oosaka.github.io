@@ -1,6 +1,13 @@
 // ゲームは上から順に表示します。image にはプレイ画面のスクリーンショットを指定します。
 const apps = [
   {
+    name: 'たぬきの庭',
+    url: 'https://n-oosaka.github.io/tanuki_garden/',
+    image: 'assets/tanuki-garden.jpg',
+    description: 'たぬきの女の子と庭をおさんぽ。鈴の音をたよりに、6つの落とし物を見つけよう。',
+    keywords: 'たぬきのにわ 狸 tanuki garden おとしもの 散歩 探し物 3D'
+  },
+  {
     name: 'DRAGOON',
     url: 'https://n-oosaka.github.io/robo-battle-3d/',
     image: 'assets/robo-battle-3d.jpg?v=2',
